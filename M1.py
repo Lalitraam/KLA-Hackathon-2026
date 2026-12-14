@@ -14,7 +14,6 @@ def polygon_area(poly):
     return abs(area) / 2.0
 
 def clip_polygon_rect(poly, rx1, ry1, rx2, ry2):
-    """Clips a convex polygon against an axis-aligned rectangle [rx1, ry1, rx2, ry2]."""
     def clip_edge(pts, inside_fn, intersect_fn):
         if not pts:
             return []
@@ -84,7 +83,6 @@ def get_disjoint_rects(rects):
     return disjoint
 
 def cluster_rects(disjoint_rects, max_gap):
-    """Groups rectangles that are within `max_gap` distance of each other."""
     n = len(disjoint_rects)
     visited = [False] * n
     clusters = []
@@ -114,7 +112,6 @@ def make_hex(cx, cy, a):
     return [(cx + a * math.cos(ang), cy + a * math.sin(ang)) for ang in angles]
 
 def hex_rects_intersection_area(cx, cy, a_eff, h_poly, rects):
-    """Fast exact intersection area using bounding box rejection and full-containment checks."""
     h_minx = cx - a_eff
     h_maxx = cx + a_eff
     half_h = a_eff * 0.8660254037844386
@@ -131,7 +128,6 @@ def hex_rects_intersection_area(cx, cy, a_eff, h_poly, rects):
     return area
 
 def get_cluster_candidates(cluster, a_eff, hs, vs):
-    """Finds candidate shots for a single cluster by testing grid offsets."""
     minx = min(r[0] for r in cluster)
     miny = min(r[1] for r in cluster)
     maxx = max(r[2] for r in cluster)
